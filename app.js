@@ -13,9 +13,9 @@ const cartTotalElement = document.querySelector("#cart-total");
 const toast = document.querySelector("#toast");
 
 const productImages = {
-  P01: "./assets/mug-photo.png",
-  P02: "./assets/pouch-photo.png",
-  P03: "./assets/note-photo.png",
+  P01: "./images/mug-photo.png",
+  P02: "./images/pouch-photo.png",
+  P03: "./images/note-photo.png",
 };
 
 const productDetails = {
