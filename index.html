@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>바람상점 | 일상을 더 좋은 것으로</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="announcement">
+      <p>3만원 이상 구매 시 무료배송 <span>·</span> 오늘 주문하면 내일 출발</p>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="바람상점 홈">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span>바람상점</span>
+        </a>
+
+        <nav class="main-nav" aria-label="주요 메뉴">
+          <a href="#products-title">전체 상품</a>
+          <a href="#promise">바람상점 이야기</a>
+          <a href="#footer">고객지원</a>
+        </nav>
+
+        <div class="header-actions">
+          <label class="search-box">
+            <span class="sr-only">상품 검색</span>
+            <input id="search-input" type="search" placeholder="상품을 검색해 보세요">
+          </label>
+          <button id="cart-button" class="cart-button" type="button" aria-label="장바구니 열기">
+            장바구니
+            <span id="cart-count" class="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="hero-kicker">NEW DAILY GOODS</p>
+          <h1>바람상점</h1>
+          <p class="hero-title">매일의 순간을<br>더 편안하게.</p>
+          <p class="hero-description">
+            오래 쓰고 싶은 물건만 골랐습니다.<br>
+            조용한 디자인과 편안한 사용감으로 일상을 채웁니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#products-title">상품 둘러보기</a>
+            <a class="text-link" href="#promise">브랜드 이야기 <span aria-hidden="true">→</span></a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>4.9/5</dt>
+              <dd>고객 만족도</dd>
+            </div>
+            <div>
+              <dt>1년</dt>
+              <dd>품질 보증</dd>
+            </div>
+            <div>
+              <dt>1만+</dt>
+              <dd>누적 판매</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="./assets/mug-photo.png" alt="바람상점 머그컵">
+          </div>
+          <div class="hero-float-card">
+            <span class="float-label">오늘의 베스트</span>
+            <strong>머그컵</strong>
+            <span>일상의 따뜻한 순간</span>
+          </div>
+          <span class="hero-index" aria-hidden="true">01</span>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="쇼핑 혜택">
+        <div>
+          <span class="benefit-icon" aria-hidden="true">✓</span>
+          <p><strong>신중하게 고른 상품</strong><span>실사용을 기준으로 엄선합니다</span></p>
+        </div>
+        <div>
+          <span class="benefit-icon" aria-hidden="true">↗</span>
+          <p><strong>빠른 배송</strong><span>오늘 주문하면 내일 출발</span></p>
+        </div>
+        <div>
+          <span class="benefit-icon" aria-hidden="true">↻</span>
+          <p><strong>간편한 교환·반품</strong><span>구매 후 7일 이내 가능합니다</span></p>
+        </div>
+      </section>
+
+      <section class="shop-section" aria-labelledby="products-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">CURATED FOR YOU</p>
+            <h2 id="products-title">바람상점 추천 상품</h2>
+          </div>
+          <p class="section-caption">작은 변화로 일상이 더 편안해지는 아이템을 만나보세요.</p>
+        </div>
+
+        <div class="category-tabs" aria-label="상품 분류">
+          <button class="category-tab is-active" type="button" data-category="all">전체 상품</button>
+          <button class="category-tab" type="button" data-category="daily">데일리</button>
+          <button class="category-tab" type="button" data-category="carry">휴대용</button>
+          <button class="category-tab" type="button" data-category="stationery">문구</button>
+        </div>
+
+        <section id="products" class="products" aria-label="상품 목록"></section>
+        <p id="empty-message" class="empty-message" hidden>검색 결과가 없습니다.</p>
+      </section>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <section id="promise" class="promise">
+        <div class="promise-copy">
+          <p class="section-kicker">OUR PROMISE</p>
+          <h2>좋은 물건은<br>일상을 조용히 바꿉니다.</h2>
+          <p>바람상점은 과한 장식보다 오래 쓸 수 있는 디자인, 매일 사용하기 좋은 기능을 중요하게 생각합니다.</p>
+          <a class="text-link" href="#products-title">추천 상품 보기 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="promise-values">
+          <div><strong>01</strong><span>실사용 중심의 엄선</span></div>
+          <div><strong>02</strong><span>담백한 디자인</span></div>
+          <div><strong>03</strong><span>책임 있는 품질 보증</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <a class="brand brand-footer" href="#top">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>바람상점</span>
+          </a>
+          <p>일상을 더 편안하게 만드는 데일리 굿즈.</p>
+        </div>
+        <div class="footer-links">
+          <div><strong>쇼핑 안내</strong><a href="#products-title">전체 상품</a><a href="#promise">브랜드 이야기</a></div>
+          <div><strong>고객 지원</strong><a href="mailto:hello@baramshop.com">문의하기</a><a href="#footer">배송·교환 안내</a></div>
+        </div>
+      </div>
+      <p class="copyright">© 2026 바람상점. All rights reserved.</p>
+    </footer>
+
+    <aside id="cart-drawer" class="cart-drawer" aria-hidden="true" aria-label="장바구니">
+      <div class="cart-drawer-header">
+        <h2>장바구니</h2>
+        <button id="cart-close" type="button" aria-label="장바구니 닫기">×</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-summary">
+        <div><span>합계</span><strong id="cart-total">0원</strong></div>
+        <button type="button">주문하기</button>
+      </div>
+    </aside>
+    <div id="drawer-overlay" class="drawer-overlay" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
