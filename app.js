@@ -1,3 +1,9 @@
+import {
+  addProductToCart,
+  calculateCartSummary,
+  removeProductFromCart,
+} from "./cart.js";
+
 const productsElement = document.querySelector("#products");
 const messageElement = document.querySelector("#message");
 const emptyMessage = document.querySelector("#empty-message");
@@ -269,9 +275,4 @@ document.addEventListener("keydown", (event) => {
 });
 
 loadProducts();
-import {
-  addProductToCart,
-  calculateCartSummary,
-  removeProductFromCart,
-} from "./cart.js";
 
