@@ -5,6 +5,33 @@ export function isValidQuantity(qty) {
   return Number.isInteger(qty) && qty >= 1 && qty <= 99;
 }
 
+export function addItem(cart, productId, qty = 1) {
+  if (!isValidQuantity(qty)) {
+    throw new RangeError(`허용되지 않는 수량: ${qty}`);
+  }
+
+  const existingItem = cart.find((item) => item.productId === productId);
+  const nextQuantity = existingItem ? existingItem.quantity + qty : qty;
+
+  if (!isValidQuantity(nextQuantity)) {
+    throw new RangeError(`허용되지 않는 수량: ${nextQuantity}`);
+  }
+
+  if (existingItem) {
+    return cart.map((item) =>
+      item.productId === productId
+        ? { ...item, quantity: nextQuantity }
+        : item
+    );
+  }
+
+  return [...cart, { productId, quantity: qty }];
+}
+
+export function removeItem(cart, productId) {
+  return cart.filter((item) => item.productId !== productId);
+}
+
 export function addProductToCart(cart, product) {
   const existingItem = cart.find((item) => item.id === product.id);
 
@@ -29,7 +56,9 @@ export function setQuantity(cart, productId, qty) {
   }
 
   return cart.map((item) =>
-    item.id === productId ? { ...item, quantity: qty } : item
+    item.id === productId || item.productId === productId
+      ? { ...item, quantity: qty }
+      : item
   );
 }
 
