@@ -783,6 +783,40 @@ h1 {
   font-size: 0.76rem;
 }
 
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quantity-control button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.quantity-control button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.quantity-control .quantity-value {
+  min-width: 24px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .cart-item button {
   border: 0;
   background: transparent;
@@ -804,6 +838,13 @@ h1 {
   display: flex;
   justify-content: space-between;
   margin-bottom: 16px;
+}
+
+#summary {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: right;
 }
 
 .cart-summary button {

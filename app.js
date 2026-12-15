@@ -2,6 +2,8 @@ import {
   addProductToCart,
   calculateCartSummary,
   removeProductFromCart,
+  setQuantity,
+  summarize,
 } from "./cart.js";
 
 const productsElement = document.querySelector("#products");
@@ -16,6 +18,7 @@ const cartOverlay = document.querySelector("#drawer-overlay");
 const cartItemsElement = document.querySelector("#cart-items");
 const cartCountElement = document.querySelector("#cart-count");
 const cartTotalElement = document.querySelector("#cart-total");
+const summaryElement = document.querySelector("#summary");
 const toast = document.querySelector("#toast");
 
 const productImages = {
@@ -45,7 +48,9 @@ const productDetails = {
 let products = [];
 let activeCategory = "all";
 let searchQuery = "";
-let cart = [];
+const state = {
+  cart: [],
+};
 let toastTimer;
 
 function formatPrice(price) {
@@ -144,21 +149,37 @@ function showToast(message) {
 }
 
 function addToCart(product) {
-  cart = addProductToCart(cart, product);
-  renderCart();
+  update(() => addProductToCart(state.cart, product));
   showToast(`${product.name}을(를) 장바구니에 담았습니다.`);
 }
 
 function removeFromCart(productId) {
-  cart = removeProductFromCart(cart, productId);
-  renderCart();
+  update(() => removeProductFromCart(state.cart, productId));
+}
+
+function update(change) {
+  try {
+    state.cart = change();
+    messageElement.textContent = "";
+    renderCart();
+  } catch (error) {
+    messageElement.textContent =
+      `${error.message} (1~99 사이의 정수만 입력할 수 있습니다)`;
+  }
 }
 
 function renderCart() {
   const fragment = document.createDocumentFragment();
-  const summary = calculateCartSummary(cart);
+  const summary = calculateCartSummary(state.cart);
+  const cartSummary = summarize(
+    state.cart.map((item) => ({
+      productId: item.id,
+      quantity: item.quantity,
+    })),
+    products
+  );
 
-  cart.forEach((item) => {
+  state.cart.forEach((item) => {
     const cartItem = document.createElement("div");
     cartItem.className = "cart-item";
 
@@ -173,20 +194,55 @@ function renderCart() {
     quantity.textContent = `${formatPrice(item.price)} × ${item.quantity}`;
     info.append(name, quantity);
 
+    const quantityControl = document.createElement("div");
+    quantityControl.className = "quantity-control";
+
+    const decreaseButton = document.createElement("button");
+    decreaseButton.type = "button";
+    decreaseButton.textContent = "-";
+    decreaseButton.setAttribute("aria-label", `${item.name} 수량 줄이기`);
+    decreaseButton.disabled = item.quantity <= 1;
+    decreaseButton.addEventListener("click", () => {
+      update(() =>
+        setQuantity(state.cart, item.id, item.quantity - 1)
+      );
+    });
+
+    const quantityValue = document.createElement("span");
+    quantityValue.className = "quantity-value";
+    quantityValue.textContent = String(item.quantity);
+
+    const increaseButton = document.createElement("button");
+    increaseButton.type = "button";
+    increaseButton.textContent = "+";
+    increaseButton.setAttribute("aria-label", `${item.name} 수량 늘리기`);
+    increaseButton.disabled = item.quantity >= 99;
+    increaseButton.addEventListener("click", () => {
+      update(() =>
+        setQuantity(state.cart, item.id, item.quantity + 1)
+      );
+    });
+
+    quantityControl.append(decreaseButton, quantityValue, increaseButton);
+
     const removeButton = document.createElement("button");
     removeButton.type = "button";
     removeButton.textContent = "삭제";
     removeButton.addEventListener("click", () => removeFromCart(item.id));
 
+    info.append(quantityControl);
     cartItem.append(image, info, removeButton);
     fragment.append(cartItem);
   });
 
   cartItemsElement.replaceChildren(fragment);
   cartCountElement.textContent = String(summary.count);
-  cartTotalElement.textContent = formatPrice(summary.total);
+  cartTotalElement.textContent = formatPrice(cartSummary.payable);
+  summaryElement.textContent =
+    `소계 ${formatPrice(cartSummary.subtotal)} · ` +
+    `배송비 ${formatPrice(cartSummary.shipping)}`;
 
-  if (cart.length === 0) {
+  if (state.cart.length === 0) {
     const empty = document.createElement("p");
     empty.className = "empty-message";
     empty.textContent = "장바구니가 비어 있습니다.";
