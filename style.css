@@ -40,9 +40,18 @@ input {
   font: inherit;
 }
 
+button {
+  min-height: 44px;
+}
+
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
 }
 
 .sr-only {
@@ -140,7 +149,6 @@ a {
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  outline: none;
   background: #fff;
   color: var(--ink);
   font-size: 0.82rem;
@@ -462,7 +470,7 @@ h1 {
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin: 0;
   padding: 0;
@@ -871,16 +879,18 @@ h1 {
     border-bottom: 0;
   }
 
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .promise {
     grid-template-columns: 1fr;
   }
 
   .promise-values {
     padding: 30px 76px;
+  }
+}
+
+@media (min-width: 800px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
