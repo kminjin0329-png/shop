@@ -48,7 +48,7 @@ function formatPrice(price) {
 
 function createProductCard(product) {
   const details = productDetails[product.id] ?? {};
-  const card = document.createElement("article");
+  const card = document.createElement("li");
   card.className = "product-card";
   card.dataset.id = product.id;
   card.dataset.category = details.category ?? "daily";
@@ -72,7 +72,14 @@ function createProductCard(product) {
 
   const meta = document.createElement("div");
   meta.className = "product-meta";
-  meta.innerHTML = '<span>바람상점 추천</span><span class="product-rating">★ 4.9</span>';
+
+  const recommendation = document.createElement("span");
+  recommendation.textContent = "바람상점 추천";
+
+  const rating = document.createElement("span");
+  rating.className = "product-rating";
+  rating.textContent = "★ 4.9";
+  meta.append(recommendation, rating);
 
   const name = document.createElement("h3");
   name.textContent = product.name;
@@ -91,7 +98,7 @@ function createProductCard(product) {
   const addButton = document.createElement("button");
   addButton.className = "add-button";
   addButton.type = "button";
-  addButton.textContent = "장바구니 담기";
+  addButton.textContent = `${product.name} 담기`;
   addButton.addEventListener("click", () => addToCart(product));
 
   buyRow.append(price, addButton);
@@ -131,32 +138,21 @@ function showToast(message) {
 }
 
 function addToCart(product) {
-  const existingItem = cart.find((item) => item.id === product.id);
-
-  if (existingItem) {
-    existingItem.quantity += 1;
-  } else {
-    cart.push({ ...product, quantity: 1 });
-  }
-
+  cart = addProductToCart(cart, product);
   renderCart();
   showToast(`${product.name}을(를) 장바구니에 담았습니다.`);
 }
 
 function removeFromCart(productId) {
-  cart = cart.filter((item) => item.id !== productId);
+  cart = removeProductFromCart(cart, productId);
   renderCart();
 }
 
 function renderCart() {
   const fragment = document.createDocumentFragment();
-  let total = 0;
-  let count = 0;
+  const summary = calculateCartSummary(cart);
 
   cart.forEach((item) => {
-    total += item.price * item.quantity;
-    count += item.quantity;
-
     const cartItem = document.createElement("div");
     cartItem.className = "cart-item";
 
@@ -181,8 +177,8 @@ function renderCart() {
   });
 
   cartItemsElement.replaceChildren(fragment);
-  cartCountElement.textContent = String(count);
-  cartTotalElement.textContent = formatPrice(total);
+  cartCountElement.textContent = String(summary.count);
+  cartTotalElement.textContent = formatPrice(summary.total);
 
   if (cart.length === 0) {
     const empty = document.createElement("p");
@@ -211,14 +207,39 @@ async function loadProducts() {
     const response = await fetch("./products.json");
 
     if (!response.ok) {
-      throw new Error(`상품 정보를 불러오지 못했습니다. (${response.status})`);
+      messageElement.textContent = `상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`;
+      productsElement.replaceChildren();
+      return;
     }
 
-    products = await response.json();
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      messageElement.textContent = "상품 데이터 형식이 올바르지 않습니다.";
+      productsElement.replaceChildren();
+      return;
+    }
+
+    products = data.filter(
+      (product) =>
+        product !== null &&
+        typeof product === "object" &&
+        Number.isInteger(product.price) &&
+        product.price >= 0
+    );
+
+    if (products.length === 0) {
+      messageElement.textContent = "등록된 상품이 없습니다.";
+      productsElement.replaceChildren();
+      return;
+    }
+
+    messageElement.textContent = "";
     renderProducts();
     renderCart();
   } catch (error) {
-    messageElement.textContent = "상품 정보를 불러오는 중 문제가 발생했습니다.";
+    messageElement.textContent = "상품 데이터를 불러오지 못했습니다.";
+    productsElement.replaceChildren();
     console.error(error);
   }
 }
@@ -248,3 +269,9 @@ document.addEventListener("keydown", (event) => {
 });
 
 loadProducts();
+import {
+  addProductToCart,
+  calculateCartSummary,
+  removeProductFromCart,
+} from "./cart.js";
+
