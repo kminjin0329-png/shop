@@ -9,6 +9,7 @@ import { loadCart, saveCart } from "./storage.js";
 
 const productsElement = document.querySelector("#products");
 const messageElement = document.querySelector("#message");
+const countElement = document.querySelector("#count");
 const emptyMessage = document.querySelector("#empty-message");
 const searchInput = document.querySelector("#search-input");
 const categoryTabs = document.querySelectorAll(".category-tab");
@@ -131,6 +132,8 @@ function getFilteredProducts() {
 function renderProducts() {
   const fragment = document.createDocumentFragment();
   const filteredProducts = getFilteredProducts();
+
+  countElement.textContent = `상품 ${filteredProducts.length}개`;
 
   filteredProducts.forEach((product) => {
     fragment.append(createProductCard(product));
