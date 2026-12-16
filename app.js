@@ -5,6 +5,7 @@ import {
   setQuantity,
   summarize,
 } from "./cart.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productsElement = document.querySelector("#products");
 const messageElement = document.querySelector("#message");
@@ -160,6 +161,7 @@ function removeFromCart(productId) {
 function update(change) {
   try {
     state.cart = change();
+    saveCart(localStorage, state.cart);
     messageElement.textContent = "";
     renderCart();
   } catch (error) {
@@ -296,7 +298,9 @@ async function loadProducts() {
       return;
     }
 
-    messageElement.textContent = "";
+    const restoredCart = loadCart(localStorage, products);
+    state.cart = restoredCart.cart;
+    messageElement.textContent = restoredCart.warning ?? "";
     renderProducts();
     renderCart();
   } catch (error) {
