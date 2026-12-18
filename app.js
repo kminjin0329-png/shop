@@ -2,6 +2,7 @@ import {
   addProductToCart,
   calculateCartSummary,
   removeProductFromCart,
+  setQuantity,
   summarize,
 } from "./cart.js";
 import { loadCart, saveCart } from "./storage.js";
@@ -207,10 +208,9 @@ function renderCart() {
     decreaseButton.setAttribute("aria-label", `${item.name} 수량 줄이기`);
     decreaseButton.disabled = item.quantity <= 1;
     decreaseButton.addEventListener("click", () => {
-      update(() => {
-        item.quantity = parseInt(item.quantity - 1, 10);
-        return state.cart;
-      });
+      update(() =>
+        setQuantity(state.cart, item.id, item.quantity - 1)
+      );
     });
 
     const quantityValue = document.createElement("span");
@@ -223,10 +223,9 @@ function renderCart() {
     increaseButton.setAttribute("aria-label", `${item.name} 수량 늘리기`);
     increaseButton.disabled = item.quantity >= 99;
     increaseButton.addEventListener("click", () => {
-      update(() => {
-        item.quantity = parseInt(item.quantity + 1, 10);
-        return state.cart;
-      });
+      update(() =>
+        setQuantity(state.cart, item.id, item.quantity + 1)
+      );
     });
 
     quantityControl.append(decreaseButton, quantityValue, increaseButton);
