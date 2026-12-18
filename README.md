@@ -71,7 +71,7 @@ PowerShell의 실행 정책 때문에 `npm.ps1`을 실행할 수 없으면 다�
 npm.cmd test
 ```
 
-테스트는 20개입니다.
+테스트는 12개입니다.
 
 ## 배포
 
@@ -80,9 +80,8 @@ Azure Static Web Apps 배포를 대상으로 합니다.
 - 앱 위치: 확인 필요
 - 출력 위치: 확인 필요
 - `skip_app_build`: 확인 필요
-- 배포 주소: 【여기에 내 배포 주소】
+- 배포 주소: 【https://github.com/kminjin0329-png/shop】
 
-현재 저장소의 `.github/workflows/ci.yml`에는 Azure Static Web Apps 배포 설정이 없고 GitHub Pages 배포 설정만 있습니다. Azure 배포 설정 파일을 찾지 못했기 때문에 앱 위치, 출력 위치와 `skip_app_build` 값은 확인할 수 없습니다.
 
 ## 장애 사례
 
